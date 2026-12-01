@@ -1,0 +1,29 @@
+{
+  "name": "rust-sketch-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check:compiler": "node scripts/check-browser-compiler.mjs",
+    "prepare:macroquad": "node scripts/prepare-macroquad.mjs",
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "check:types": "node scripts/check-type-info.mjs",
+    "prepare:docs": "node scripts/prepare-docs.mjs",
+    "prepare:std-docs": "python3 scripts/prepare-std-docs.py",
+    "prepare:demos": "node scripts/prepare-demo-examples.mjs",
+    "prepare:formatter": "node scripts/prepare-formatter.mjs",
+    "prepare:player": "node scripts/prepare-player.mjs"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-rust": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.44.2",
+    "@lezer/highlight": "^1.2.5",
+    "@scalar/rust-fmt": "0.5.0",
+    "esbuild": "^0.28.2"
+  }
+}

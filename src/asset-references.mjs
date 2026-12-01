@@ -1,0 +1,4 @@
+import{rustLanguage}from'@codemirror/lang-rust';
+export function sourceAssetUrls(source,baseUrl){
+ const urls=new Set();rustLanguage.parser.parse(source).iterate({enter(node){if(node.name!=='CallExpression')return;const call=node.node,callee=call.firstChild,args=callee?.nextSibling;if(!callee||args?.name!=='ArgList')return;const name=source.slice(callee.from,callee.to).split('::').at(-1);if(!['load_texture','load_image','load_ttf_font','load_file','load_string','load_sound'].includes(name))return;const literal=args.firstChild?.nextSibling;if(!literal||!['String','RawString'].includes(literal.name))return;const text=source.slice(literal.from,literal.to);let path;if(literal.name==='RawString'){const match=text.match(/^r(#+)?"([\s\S]*)"\1$/);if(!match)return;path=match[2]}else{try{path=JSON.parse(text)}catch{throw Error('Use a raw Rust string for an asset path containing Rust-specific escapes.')}}urls.add(new URL(path,baseUrl).href)}});return[...urls];
+}

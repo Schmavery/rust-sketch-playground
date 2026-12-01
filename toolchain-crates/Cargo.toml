@@ -1,0 +1,15 @@
+[package]
+name = "sketch-dependency-manifest"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+macroquad = "=0.4.16"
+noise = "=0.9.0"
+
+[lib]
+path = "lib.rs"
+
+[patch.crates-io]
+macroquad = { path = "patcher/target/patch/macroquad-0.4.16" }

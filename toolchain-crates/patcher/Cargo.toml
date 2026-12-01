@@ -1,0 +1,12 @@
+[package]
+name = "macroquad-browser-patch"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+macroquad = "=0.4.16"
+
+[package.metadata.patch.macroquad]
+version = "=0.4.16"
+patches = ["../../patches/macroquad-browser.patch"]
