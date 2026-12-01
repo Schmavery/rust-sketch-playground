@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "build:pages": "GITHUB_PAGES=1 node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
     "check:compiler": "node scripts/check-browser-compiler.mjs",
     "prepare:macroquad": "node scripts/prepare-macroquad.mjs",

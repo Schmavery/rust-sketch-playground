@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+public/toolchain/
+public/deps/
+public/app.js*
+public/compiler-worker.js*
+public/sketch-runner.js*
+public/formatter-worker.js*
+
+# Rust build artifacts
+/target/
+/build/
+/build-*/
+/artifacts/
+*.wasm
+*.bundle
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
