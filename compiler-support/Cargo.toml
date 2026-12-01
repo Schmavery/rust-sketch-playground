@@ -1,0 +1,10 @@
+[package]
+name = "weblings-integer-regressions"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+clif2wasm = { path = "../vendor/rust-backend-1.98.1/compiler/rustc_codegen_cranelift/clif2wasm", features = ["module-seam"] }
+cranelift-codegen = { version = "=0.132.0", default-features = false, features = ["std"] }
+cranelift-frontend = "=0.132.0"

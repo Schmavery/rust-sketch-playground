@@ -1,0 +1,7 @@
+export const ASSET_LIMIT=16*1024*1024;
+export const FILE_LIMIT=8*1024*1024;
+export function validPath(path){return typeof path==='string'&&path.length>0&&path.length<240&&!path.startsWith('/')&&!path.includes('\\')&&!path.split('/').some(p=>p==='..'||p==='.'||!p)}
+export function assetSize(assets){return assets.reduce((n,a)=>n+Math.floor(a.bytes.length*3/4)-(a.bytes.endsWith('==')?2:a.bytes.endsWith('=')?1:0),0)}
+export function checkAssetBudget(assets){if(assetSize(assets)>ASSET_LIMIT)throw Error('Project assets exceed the 16 MiB limit.');for(const a of assets)if(assetSize([a])>FILE_LIMIT)throw Error('One asset exceeds the 8 MiB file limit.');}
+export function newProject(name,source,aspect=16/9){const id=crypto.randomUUID();return{id,name,entry:'src/main.rs',files:{'src/main.rs':source},openFile:'src/main.rs',aspect,baseUrl:`${location.origin}/projects/${id}/`,assets:[],updated:Date.now()}}
+export function normalizeFiles(files){if(!files||typeof files!=='object'||Array.isArray(files))throw Error('Invalid source files.');const entries=Object.entries(files);if(entries.length>100||!entries.length)throw Error('A project needs between 1 and 100 source files.');let size=0;for(const[path,source]of entries){if(!validPath(path)||!path.endsWith('.rs')||typeof source!=='string')throw Error('Invalid Rust file path.');size+=source.length}if(size>4000000)throw Error('Source files exceed 4 MB.');return files}

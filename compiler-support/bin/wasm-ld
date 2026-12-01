@@ -1,0 +1,8 @@
+#!/bin/sh
+DYLD_LIBRARY_PATH=/Users/amorin/.rustup/toolchains/1.98.1-aarch64-apple-darwin/lib
+export DYLD_LIBRARY_PATH
+if [ "$1" != "-flavor" ]; then set -- -flavor wasm "$@"; fi
+case "$*" in
+  *rustc_main*|*rustc-main*) set -- "$@" /private/tmp/reprocessing-comparison-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/psm-0.1.26/src/arch/wasm32.o ;;
+esac
+exec /Users/amorin/.rustup/toolchains/1.98.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/rust-lld "$@"

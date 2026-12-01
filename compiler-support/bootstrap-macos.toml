@@ -1,0 +1,47 @@
+# Includes one of the default files in src/bootstrap/defaults
+profile = "compiler"
+change-id = 9999999
+
+[llvm]
+ninja = false
+download-ci-llvm = true
+
+[rust]
+codegen-backends = ["llvm", "cranelift"]
+deny-warnings = false
+llvm-tools = false
+llvm-bitcode-linker = false
+debug = false
+debuginfo-level = 0
+
+[build]
+build-dir = "/Users/amorin/projects/rust-sketch-prototype/build"
+rustfmt = "/Users/amorin/.rustup/toolchains/1.98.1-aarch64-apple-darwin/bin/rustfmt"
+cargo = "/Users/amorin/.rustup/toolchains/1.98.1-aarch64-apple-darwin/bin/cargo"
+rustc = "/Users/amorin/.rustup/toolchains/1.98.1-aarch64-apple-darwin/bin/rustc"
+rustdoc = "/Users/amorin/.rustup/toolchains/1.98.1-aarch64-apple-darwin/bin/rustdoc"
+jobs = 6
+docs = false
+extended = false
+tools = []
+host = ["wasm32-wasip1"]
+target = ["wasm32-wasip1"]
+
+[install]
+prefix = "dist"
+sysconfdir = "etc"
+
+[target.'wasm32-wasip1']
+wasi-root = "/private/tmp/rust-sketch-assets/wasi-sdk-32.0-arm64-macos/share/wasi-sysroot"
+cc = "/Users/amorin/projects/rust-sketch-prototype/compiler-support/wasi-clang"
+linker = "/Users/amorin/projects/rust-sketch-prototype/compiler-support/wasi-clang"
+codegen-backends = ["cranelift"]
+
+[target.'wasm32-wasip1-threads']
+wasi-root = "/private/tmp/rust-sketch-assets/wasi-sdk-32.0-arm64-macos/share/wasi-sysroot"
+cc = "/Users/amorin/projects/rust-sketch-prototype/compiler-support/wasi-clang"
+linker = "/Users/amorin/projects/rust-sketch-prototype/compiler-support/wasi-clang"
+codegen-backends = ["cranelift"]
+
+[target.'x86_64-unknown-linux-gnu']
+cc = "gcc"

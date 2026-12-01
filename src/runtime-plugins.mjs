@@ -1,0 +1,1 @@
+export function requiredPlugins(module,plugins=[]){const exports=new Set(WebAssembly.Module.exports(module).map(e=>e.name));return plugins.filter(plugin=>!plugin.name||!plugin.version||exports.has(plugin.name+'_crate_version'))}

@@ -1,0 +1,31 @@
+--- src/lib.rs
++++ src/lib.rs
+@@ -121,7 +121,7 @@
+ ///     }
+ /// }
+ /// ```
+-pub use macroquad_macro::main;
++// The browser editor expands the main attribute before invoking rustc.
+ 
+ /// #[macroquad::test] fn test() {}
+ ///
+@@ -129,7 +129,7 @@
+ /// Right now it will still spawn a window, just like ::main, therefore
+ /// is not really useful for anything than developping macroquad itself
+ #[doc(hidden)]
+-pub use macroquad_macro::test;
++// Tests use the ordinary Rust test harness outside the playground.
+ 
+ /// Cross platform random generator.
+ pub mod rand {
+--- src/experimental/scene.rs
++++ src/experimental/scene.rs
+@@ -2,7 +2,7 @@
+ 
+ use crate::camera::Camera2D;
+ 
+-pub use macroquad_macro::CapabilityTrait;
++// Procedural macro reexports are expanded outside the browser compiler.
+ 
+ mod arena;
+ 
