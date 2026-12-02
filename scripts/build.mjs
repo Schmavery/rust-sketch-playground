@@ -39,10 +39,12 @@ await esbuild.build({
   },
 });
 
-// Copy static files
-console.log('Copying static files...');
-await cp('public', outdir, {recursive: true, force: true});
-console.log('Static files copied.');
+// Copy static files (skip if building into public/)
+if (outdir !== 'public') {
+  console.log('Copying static files...');
+  await cp('public', outdir, {recursive: true, force: true});
+  console.log('Static files copied.');
+}
 
 // Build player if it exists
 try {
