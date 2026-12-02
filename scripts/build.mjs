@@ -3,7 +3,8 @@
 import esbuild from 'esbuild';
 import {prepareFormatterAsset} from './prepare-formatter.mjs';
 import {playerOptions} from './player-build.mjs';
-import {mkdir, cp, rm} from 'node:fs/promises';
+import {mkdir, cp, rm, access} from 'node:fs/promises';
+import {constants} from 'node:fs';
 
 const isPages = process.env.GITHUB_PAGES === '1';
 const outdir = isPages ? 'dist' : 'public';
@@ -42,8 +43,9 @@ console.log('Copying static files...');
 await cp('public', outdir, {recursive: true, force: true});
 console.log('Static files copied.');
 
-// Build player if needed
-if (playerOptions) {
+// Build player if it exists
+try {
+  await access('src/player.mjs', constants.F_OK);
   console.log('Building player...');
   await esbuild.build({
     entryPoints: ['src/player.mjs'],
@@ -56,6 +58,8 @@ if (playerOptions) {
     outbase: 'src',
   });
   console.log('Player built.');
+} catch (e) {
+  console.log('No player.mjs found, skipping player build.');
 }
 
 console.log('Build complete.');
