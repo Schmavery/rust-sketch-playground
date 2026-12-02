@@ -21,8 +21,9 @@ if (isPages) {
 await prepareFormatterAsset();
 
 // Build with esbuild - use ESM format to support top-level await
+// Include workers as entry points so they get bundled separately
 await esbuild.build({
-  entryPoints: ['src/app.mjs'],
+  entryPoints: ['src/app.mjs', 'src/compiler-worker.mjs', 'src/formatter-worker.mjs'],
   bundle: true,
   minify: isPages,
   sourcemap: !isPages,
