@@ -7,7 +7,8 @@ import {mkdir, cp, rm, access} from 'node:fs/promises';
 import {constants} from 'node:fs';
 
 const isPages = process.env.GITHUB_PAGES === '1';
-const outdir = isPages ? 'dist' : 'public';
+// GitHub Pages legacy mode serves from /docs subdirectory
+const outdir = isPages ? 'docs' : 'public';
 
 console.log(`Building to ${outdir}/...`);
 

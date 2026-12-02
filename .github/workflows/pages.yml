@@ -1,18 +1,10 @@
-name: Deploy to GitHub Pages
+name: Validate Build
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  pull_request:
+    branches: [main]
 
 jobs:
   build:
@@ -22,12 +14,11 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: 24
 
       - run: npm ci
 
-      # Fetch toolchain from latest release
+      # Download toolchain from release for validation
       - name: Download toolchain
         run: |
           mkdir -p public/toolchain
@@ -35,30 +26,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - run: npm run build:pages
+      - run: GITHUB_PAGES=1 npm run build:pages
 
-      # Copy toolchain to dist if exists
-      - name: Prepare toolchain for deployment
-        run: |
-          if [ -d public/toolchain ] && [ "$(ls -A public/toolchain)" ]; then
-            cp -r public/toolchain dist/toolchain
-            echo "Toolchain copied to dist/"
-          else
-            echo "No toolchain found - app will load without compilation"
-          fi
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deploy
-        uses: actions/deploy-pages@v4
+      # Note: GitHub Pages serves from docs/ directory (legacy mode, /docs source path)
+      # Build artifacts in docs/ are committed directly to main branch.
