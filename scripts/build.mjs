@@ -6,14 +6,14 @@ import {playerOptions} from './player-build.mjs';
 import {mkdir, cp, rm} from 'node:fs/promises';
 
 const isPages = process.env.GITHUB_PAGES === '1';
-const outdir = isPages ? '.' : 'public';
+const outdir = isPages ? 'dist' : 'public';
 
 console.log(`Building to ${outdir}/...`);
 
 // Clean dist if building for pages
 if (isPages) {
   await rm('dist', {recursive: true, force: true}).catch(() => {});
-  await mkdir(dist, {recursive: true});
+  await mkdir('dist', {recursive: true});
 }
 
 // Prepare formatter asset
