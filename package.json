@@ -9,13 +9,14 @@
     "test": "node --test tests/*.test.mjs",
     "check:compiler": "node scripts/check-browser-compiler.mjs",
     "prepare:macroquad": "node scripts/prepare-macroquad.mjs",
-    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "prepare:assets": "node scripts/prepare-assets.mjs && npm run optimize",
     "check:types": "node scripts/check-type-info.mjs",
     "prepare:docs": "node scripts/prepare-docs.mjs",
     "prepare:std-docs": "python3 scripts/prepare-std-docs.py",
     "prepare:demos": "node scripts/prepare-demo-examples.mjs",
     "prepare:formatter": "node scripts/prepare-formatter.mjs",
-    "prepare:player": "node scripts/prepare-player.mjs"
+    "prepare:player": "node scripts/prepare-player.mjs",
+    "optimize": "node scripts/optimize-toolchain.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
@@ -27,5 +28,8 @@
     "@lezer/highlight": "^1.2.5",
     "@scalar/rust-fmt": "0.5.0",
     "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
   }
 }

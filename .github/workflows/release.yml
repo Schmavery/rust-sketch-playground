@@ -1,0 +1,28 @@
+name: Release Toolchain
+
+on:
+  push:
+    tags:
+      - 'toolchain-*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check toolchain files
+        run: |
+          ls -la public/toolchain/ || echo "No toolchain files found"
+
+      - name: Create release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: public/toolchain/*
+          tag_name: ${{ github.ref_name }}
+          name: "Toolchain Release ${{ github.ref_name }}"
+          generate_release_notes: true

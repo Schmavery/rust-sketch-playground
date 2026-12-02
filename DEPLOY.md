@@ -13,21 +13,38 @@ The `dist/` directory contains the static files ready for GitHub Pages.
 
 The app needs Rust compiler WebAssembly bundles in `dist/toolchain/`:
 
-- `rustc-1.98.1.wasm` - Browser compiler (~50MB)
-- `sysroot-1.98.1.bundle` - Rust standard library (~20MB)
+- `rustc-1.98.1.wasm` - Browser compiler (~58MB optimized)
+- `sysroot-1.98.1.bundle` - Rust standard library (~84MB)
 - `macroquad.bundle` - Precompiled Macroquad (~30MB)
 - `deps.json` - Dependencies manifest (small)
 
+### Creating a Release
+
+```sh
+# 1. Build toolchain locally
+npm run prepare:assets
+npm run optimize  # Reduces rustc.wasm by ~50%
+
+# 2. Create release bundle
+node scripts/create-release.mjs
+
+# 3. Push tag to trigger release workflow
+git tag toolchain-1.98.1
+git push origin toolchain-1.98.1
+```
+
 ### Getting the files
 
-**Option 1: From working checkout**
-If you have a prepared working directory, copy from `public/toolchain/`.
+**Option 1: From release (recommended)**
+```sh
+gh release download toolchain-latest --dir public/toolchain/
+```
 
-**Option 2: Rebuild**
+**Option 2: Manual copy**
+Copy from `release/` directory after building locally.
+
+**Option 3: Rebuild**
 See CONTEXT.md for full build instructions. Requires Rust 1.98.1 toolchain.
-
-**Option 3: Pre-built**
-Check if release assets are available from the project maintainer.
 
 ## GitHub Pages Setup
 
@@ -49,28 +66,13 @@ cp path/to/toolchain/* dist/toolchain/
 # Deploy dist/ to gh-pages branch or GitHub Pages
 ```
 
-## Local Testing
+## File Sizes (Optimized)
 
-```sh
-# Development server (with live reload)
-npm run dev
+| File | Size | Notes |
+|------|------|-------|
+| rustc-1.98.1.wasm | 58MB | After wasm-opt -Oz |
+| sysroot-1.98.1.bundle | 84MB | Stripped unnecessary crates |
+| macroquad.bundle | 30MB | Only .rlib files |
+| deps.json | 1KB | Manifest |
 
-# Open http://localhost:4173
-```
-
-Note: The dev server serves from `public/` and requires toolchain files in `public/toolchain/`.
-
-## Alternative Hosting
-
-This project can be hosted on any static web server:
-
-- **Netlify**: Drag and drop `dist/` or connect GitHub repo
-- **Vercel**: Connect GitHub repo, set build command to `npm run build:pages`
-- **Cloudflare Pages**: Similar setup
-- **Any CDN**: Upload `dist/` contents
-
-## Build Scripts
-
-- `npm run dev` - Development server with live reload
-- `npm run build` - Build to `public/` (for local testing)
-- `npm run build:pages` - Build to `dist/` (for GitHub Pages)
+Total: ~173MB (reduced from ~290MB)

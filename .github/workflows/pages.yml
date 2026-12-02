@@ -27,7 +27,25 @@ jobs:
 
       - run: npm ci
 
+      # Fetch toolchain from latest release
+      - name: Download toolchain
+        run: |
+          mkdir -p public/toolchain dist/toolchain
+          gh release download toolchain-latest --pattern "*.wasm" --pattern "*.bundle" --pattern "deps.json" --dir public/toolchain/ || echo "No release found, skipping"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - run: npm run build:pages
+
+      # Copy toolchain to dist if exists
+      - name: Prepare toolchain for deployment
+        run: |
+          if [ -d public/toolchain ] && [ "$(ls -A public/toolchain)" ]; then
+            cp -r public/toolchain dist/toolchain
+            echo "Toolchain copied to dist/"
+          else
+            echo "No toolchain found - app will load without compilation"
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
