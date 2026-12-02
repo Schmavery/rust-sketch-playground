@@ -121,7 +121,7 @@ function drawStates(){
  }
 }
 
-const worker=new Worker('/compiler-worker.js',{type:'module'});worker.postMessage({type:'init'});
+const worker=new Worker('./compiler-worker.js',{type:'module'});worker.postMessage({type:'init'});
 worker.onmessage=({data})=>{
  if(data.type==='export-result'){finishSave(data.result);return}
  if(data.type==='types'){if(data.id===newest&&requestedRevision===revision)inferredTypes=data.types;return}
@@ -151,7 +151,7 @@ function launch(bytes,reset,edit=null,scrub=null){
  if(!edit)latestStateEdits.clear();
  if(!active)previewLoading(true);
  if(pending){pending.frame.remove();clearTimeout(pending.timeout)}
- const frame=document.createElement('iframe'),token=crypto.randomUUID();frame.title='Live Macroquad canvas';frame.src='/sketch.html';frame.style.opacity='0';frame.style.pointerEvents='none';
+ const frame=document.createElement('iframe'),token=crypto.randomUUID();frame.title='Live Macroquad canvas';frame.src='./sketch.html';frame.style.opacity='0';frame.style.pointerEvents='none';
  pending={frame,token,bytes,reset,edit,scrub,focusEditor:view.hasFocus,timeout:setTimeout(()=>{if(pending?.token===token){pending.frame.remove();pending=null;cancelScrub();setStatus('Sketch did not start','error');output('The new sketch did not reach its first frame. Check for an infinite loop before next_frame().await.',true)}},15000)};stage.append(frame);updatePlaybackControls();
 }
 window.addEventListener('message',({source,origin,data})=>{
@@ -186,7 +186,7 @@ async function finishSave(result){
   if(!result.ok)throw Error(result.diagnostics?.map(d=>d.rendered).join('\n')||result.log||'The current source did not compile.');
   $('#save-project').textContent='Embedding assets…';
   await Promise.all(sourceAssetUrls(Object.values(request.files).join('\n'),request.baseUrl).map(async url=>{if(request.assets.has(url))return;const response=await fetch(url);if(!response.ok)throw Error(`Cannot embed ${url}: HTTP ${response.status}`);request.assets.set(url,toBase64(new Uint8Array(await response.arrayBuffer())))}));
-  const responses=await Promise.all([fetch('/vendor/mq_js_bundle.js'),fetch('/standalone-player.js')]);for(const r of responses)if(!r.ok)throw Error('The standalone player could not be loaded.');
+  const responses=await Promise.all([fetch('./vendor/mq_js_bundle.js'),fetch('./standalone-player.js')]);for(const r of responses)if(!r.ok)throw Error('The standalone player could not be loaded.');
   const[mq,player]=await Promise.all(responses.map(r=>r.text()));
   const project={format:PROJECT_FORMAT,version:PROJECT_VERSION,name:request.name,source:request.source,files:request.files,entry:request.entry,aspect:request.aspect,baseUrl:request.baseUrl,wasm:toBase64(result.bytes),assets:[...request.assets].map(([url,bytes])=>({...request.assetMeta.find(a=>a.url===url),url,bytes}))};
   const html=makeProjectHtml(project,selectRuntime(mq,await WebAssembly.compile(result.bytes)),player),url=URL.createObjectURL(new Blob([html],{type:'text/html'})),link=document.createElement('a');link.href=url;link.download=(request.name.replace(/[^a-z0-9_-]+/gi,'-')||'game')+'.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);

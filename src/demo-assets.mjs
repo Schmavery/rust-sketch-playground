@@ -14,7 +14,7 @@ export async function prepareDemoAssets(project,read=async path=>{const r=await 
  for(const asset of assets){
   if(!Object.values(files).some(s=>s.includes('"'+(asset.when??asset.path)+'"')||s.includes('"'+asset.source+'"')||s.includes('"assets/'+asset.path+'"')))continue;
   const url=new URL(asset.path,project.baseUrl).href,legacyUrl=new URL('assets/'+asset.path,project.baseUrl).href;
-  if(!installed.has(url)){const bytes=installed.get(legacyUrl)?.bytes??installed.get(asset.source)?.bytes??toBase64(await read('/demo-assets/'+asset.path.split('/').at(-1)));installed.set(url,{path:asset.path,url,mime:asset.mime,bytes});changed=true}
+  if(!installed.has(url)){const bytes=installed.get(legacyUrl)?.bytes??installed.get(asset.source)?.bytes??toBase64(await read('./demo-assets/'+asset.path.split('/').at(-1)));installed.set(url,{path:asset.path,url,mime:asset.mime,bytes});changed=true}
   for(const path of Object.keys(files)){const updated=files[path].replaceAll('"'+asset.source+'"','"'+asset.path+'"').replaceAll('"assets/'+asset.path+'"','"'+asset.path+'"');if(updated!==files[path]){files[path]=updated;changed=true}}
   if(installed.delete(asset.source))changed=true;if(installed.delete(legacyUrl))changed=true;
  }
