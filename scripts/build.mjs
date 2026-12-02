@@ -19,22 +19,22 @@ if (isPages) {
 // Prepare formatter asset
 await prepareFormatterAsset();
 
-// Build with esbuild - use bundling to handle top-level await
+// Build with esbuild - use ESM format to support top-level await
 await esbuild.build({
   entryPoints: ['src/app.mjs'],
   bundle: true,
   minify: isPages,
   sourcemap: !isPages,
-  target: 'es2022', // Support top-level await
+  target: 'es2022',
+  format: 'esm', // Use ESM format to support top-level await
   outdir: outdir,
   outbase: 'src',
   loader: {
     '.png': 'file',
     '.woff2': 'file',
     '.ttf': 'file',
-    '.rs': 'text', // Load .rs files as text
+    '.rs': 'text',
   },
-  external: [], // Bundle everything
 });
 
 // Copy static files
@@ -51,6 +51,7 @@ if (playerOptions) {
     minify: isPages,
     sourcemap: !isPages,
     target: 'es2022',
+    format: 'esm',
     outdir: outdir,
     outbase: 'src',
   });
