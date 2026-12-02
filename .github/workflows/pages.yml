@@ -30,7 +30,7 @@ jobs:
       # Fetch toolchain from latest release
       - name: Download toolchain
         run: |
-          mkdir -p public/toolchain dist/toolchain
+          mkdir -p public/toolchain
           gh release download toolchain-latest --pattern "*.wasm" --pattern "*.bundle" --pattern "deps.json" --dir public/toolchain/ || echo "No release found, skipping"
         env:
           GH_TOKEN: ${{ github.token }}
