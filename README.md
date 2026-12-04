@@ -1,6 +1,6 @@
 # Rust Sketch Playground
 
-A browser-based Rust editor that compiles Macroquad games to WASM using a patched rustc running in the browser.
+An AI-slopped Rust-based reimagining of the philosophy of https://github.com/Schmavery/reprocessing for a post-ReasonML world..
 
 ## Features
 
@@ -9,9 +9,9 @@ A browser-based Rust editor that compiles Macroquad games to WASM using a patche
 - **State preservation** — mutable locals automatically serialize/deserialize across reloads
 - **Integrated docs** — browse Macroquad API reference with syntax highlighting
 - **Custom projects** — create, save, and manage multi-file Rust projects in IndexedDB
-- **11 built-in demos** — shapes, cameras, textures, 3D, Asteroids, Arkanoid, and more
+- **built-in demos** — shapes, cameras, textures, 3D, Asteroids, Arkanoid, etc
 
-## Quick start
+## Quick start (local)
 
 ```sh
 npm run dev
@@ -30,19 +30,6 @@ Use **Run** (or Ctrl+Enter) to compile; **Live** mode auto-compiles after edits 
 - `src/transform.mjs` — syntax-tree instrumentation for state preservation
 
 The compiler fork applies patches to rustc 1.98.1 for synchronous WASI code generation and integer lowering fixes. See the [rust-compiler-fork](https://github.com/Schmavery/rust-compiler-fork) repo.
-
-## Community sketches
-
-Ported from Reprocessing community projects:
-
-| Sketch | Controls |
-| --- | --- |
-| Flow Field | G toggles force grid, C toggles color, R restarts |
-| L-system Plant | Space grows generation (up to 6), R resets |
-| Game of Life | Space pauses, R randomizes, click/drag paints |
-| Pong | Space serves, Left/Right or A/D moves paddle |
-
-Source credits in THIRD_PARTY_NOTICES.md.
 
 ## Validation
 
