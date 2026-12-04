@@ -2,14 +2,17 @@
 
 An AI-slopped Rust-based reimagining of the philosophy of https://github.com/Schmavery/reprocessing for a post-ReasonML world..
 
+[Try it here](https://schmavery.github.io/rust-sketch-playground/)
+
 ## Features
 
-- **In-browser compilation** — rustc compiled to WASM, runs in a Web Worker via WASI
-- **Live editing** — edit Rust code and run sketches without leaving the browser  
-- **State preservation** — mutable locals automatically serialize/deserialize across reloads
-- **Integrated docs** — browse Macroquad API reference with syntax highlighting
+- **In-browser compilation** — edit and build rust in the browser
+- **Live reloading** — automatically preserve mutable state across live reloads
+- **State manipulation** — Directly edit live application state
+- **Integrated docs** — browse Macroquad API reference
 - **Custom projects** — create, save, and manage multi-file Rust projects in IndexedDB
-- **built-in demos** — shapes, cameras, textures, 3D, Asteroids, Arkanoid, etc
+- **Easy sharing** — export as a standalone HTML file to share and distribute
+- **Built-in demos** — shapes, cameras, textures, 3D, Asteroids, Arkanoid, etc
 
 ## Quick start (local)
 
